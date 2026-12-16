@@ -1,7 +1,8 @@
 name: Refresh VPN subscriptions
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: write
@@ -17,7 +18,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL --retry 3 --retry-all-errors --connect-timeout 20 --max-time 120 \
-            'https://fastlinkapp.net/j/YVJwAFf0xnPI' \
+            'https://northgate-docs.com/j/YVJwAFf0xnPI' \
             -o YVJwAFf0xnPI.json
           python -m json.tool YVJwAFf0xnPI.json >/dev/null
           echo "JSON bytes: $(wc -c < YVJwAFf0xnPI.json)"
